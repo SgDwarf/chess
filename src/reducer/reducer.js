@@ -17,6 +17,21 @@ export const reducer = (state, action) => {
                 turn,
             }
         }
+
+        case actionTypes.GENERATE_CANDIDATE_MOVES : {
+            const {candidateMoves} = action.payload
+            return {
+                ...state,
+                candidateMoves
+            }
+        } 
+
+        case actionTypes.CLEAR_CANDIDATE_MOVES : {
+            return {
+                ...state,
+                candidateMoves : []
+            }
+        }
         
         default : 
             return state
