@@ -5,7 +5,8 @@ export const Status = {
     'promoting' : 'Превращение пешки',
     'white' : 'Белые победили',
     'black' : 'Черные победили',
-
+    'stalemate' : 'Патовая ситуация',
+    'insufficient' : 'Ничья, отсутствуют ходы',
 }
 
 export const initGameState = {
