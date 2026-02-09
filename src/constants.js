@@ -6,7 +6,7 @@ export const Status = {
     'white' : 'Белые победили',
     'black' : 'Черные победили',
     'stalemate' : 'Патовая ситуация',
-    'insufficient' : 'Ничья, отсутствуют ходы',
+    'insufficient' : 'Отсутствуют ходы',
 }
 
 export const initGameState = {
