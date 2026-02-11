@@ -14,11 +14,9 @@ const GameEnds = ({onClosePopup}) => {
         dispatch(setupNewGame())
     }
 
-    const isWin = status.endsWith('wins')
 
     return <div className="popup--inner popup--inner__center">
-        <h1>{isWin ? status : 'Ничья'}</h1>
-        <p>{!isWin && status}</p>
+        <h1>{status}</h1>
         <div className={`${status}`}/>
         <button onClick={newGame}>Новая игра</button>
     </div>
