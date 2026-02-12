@@ -4,10 +4,11 @@ import { useRef  } from 'react'
 import { useAppContext }from '../../contexts/Context'
 import { openPromotion } from '../../reducer/actions/popup'
 import { getCastlingDirections } from '../../arbiter/getMoves'
-import { updateCastling, detectStalemate, detectInsufficientMaterial, detectCheckmate, } from '../../reducer/actions/game'
+import { updateCastling, detectStalemate, detectInsufficientMaterial, detectCheckmate} from '../../reducer/actions/game'
 
 import { makeNewMove, clearCandidates } from '../../reducer/actions/move'
 import arbiter from '../../arbiter/arbiter'
+import { getNewMoveNotation } from '../../helper'
 
 const Pieces = () => {
 
@@ -66,14 +67,22 @@ const Pieces = () => {
                 piece,rank,file,
                 x,y
             })
-            dispatch(makeNewMove({newPosition}))
+            const newMove = getNewMoveNotation({
+                piece,
+                rank,
+                file,
+                x,
+                y,
+                position:currentPosition,
+            })
+            dispatch(makeNewMove({newPosition,newMove}))
 
             if (arbiter.insufficientMaterial(newPosition))
                 dispatch(detectInsufficientMaterial())
             else if (arbiter.isStalemate(newPosition,opponent,castleDirection)){
                 dispatch(detectStalemate())
             }
-            else if (arbiter.isCheckmate(newPosition,opponent,castleDirection)){
+            else if (arbiter.isCheckMate(newPosition,opponent,castleDirection)){
                 dispatch(detectCheckmate(piece[0]))
             }
         }
